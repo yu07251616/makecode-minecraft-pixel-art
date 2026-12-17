@@ -31,6 +31,31 @@
             border: 2px solid #000000;
             font-weight: bold;
         }
+
+        #block-palette details {
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            padding: 8px;
+        }
+        
+        #block-palette summary {
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 8px;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+            user-select: none;
+        }
+        
+        #block-palette summary:hover {
+            background-color: #e0e0e0;
+        }
+        
+        #block-palette details[open] summary {
+            margin-bottom: 8px;
+        }
     </style>
 </head>
 

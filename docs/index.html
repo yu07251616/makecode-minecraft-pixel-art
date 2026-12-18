@@ -69,7 +69,7 @@
         }
         
         #selected-block-color {
-            display: inline-block;
+            display: none;
             width: 24px;
             height: 24px;
             border: 1px solid #666;
@@ -461,6 +461,7 @@
                 // 選択中のブロック名と色見本を更新
                 document.getElementById("selected-block-name").textContent = button.textContent.trim();
                 document.getElementById("selected-block-color").style.backgroundColor = selectedColor;
+                document.getElementById("selected-block-color").style.display = "inline-block";
             });
         });
     

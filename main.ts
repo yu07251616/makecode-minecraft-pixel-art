@@ -608,6 +608,36 @@ class BlockImage {
     }
 }
 
+class BlockStructure {
+    protected buf: PixelBlock[];
+
+    constructor(public width: number, public height: number, public depth: number) {
+        this.buf = [];
+
+        for (let i = 0; i < this.width * this.height * this.depth; i++) {
+            this.buf.push(PixelBlock.Empty);
+        }
+    }
+
+    setBlock(x: number, y: number, z: number, block: PixelBlock) {
+        if (x >= 0 && x < this.width &&
+            y >= 0 && y < this.height &&
+            z >= 0 && z < this.depth) {
+            this.buf[x + z * this.width + y * this.width * this.depth] = block;
+        }
+    }
+
+    getBlock(x: number, y: number, z: number): PixelBlock {
+        if (x >= 0 && x < this.width &&
+            y >= 0 && y < this.height &&
+            z >= 0 && z < this.depth) {
+            return this.buf[x + z * this.width + y * this.width * this.depth];
+        }
+
+        return PixelBlock.Empty;
+    }
+}
+
 function parseBlockImage(data: string): BlockImage {
     let parts = data.split("|");
 

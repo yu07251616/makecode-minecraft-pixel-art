@@ -610,7 +610,7 @@
             button.addEventListener("click", function () {
                 selectedBlock = button.dataset.block;
                 selectedColor = button.dataset.color;
-
+            
                 // すべてのボタンから選択状態を外す
                 blockButtons.forEach(function (otherButton) {
                     otherButton.classList.remove("selected");
@@ -618,6 +618,10 @@
             
                 // 今クリックしたボタンを選択状態にする
                 button.classList.add("selected");
+            
+                // 選択中のブロック名と色見本を更新
+                document.getElementById("selected-block-name").textContent = button.textContent.trim();
+                document.getElementById("selected-block-color").style.backgroundColor = selectedColor;
             });
         });
     

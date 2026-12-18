@@ -1,6 +1,6 @@
 const blockDefinitions = [
     // Empty
-    { id: 0, name: "Empty", label: "Eraser", category: "Tool", color: "white" },
+    { id: 0, name: "Empty", label: "消しゴム", category: "Tool", color: "white" },
   
     // Concrete
     { id: 1, name: "WhiteConcrete", label: "White Concrete", category: "Concrete", color: "#cfd5d6" },

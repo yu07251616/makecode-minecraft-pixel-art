@@ -412,183 +412,21 @@
         }
 
         function getBlockColor(block) {
-            const blockColors = {
-                Empty: "white",
+            const definition = blockDefinitions.find(b => b.name === block);
         
-                WhiteConcrete: "#cfd5d6",
-                OrangeConcrete: "#e06101",
-                MagentaConcrete: "#a9309f",
-                LightBlueConcrete: "#2389c6",
-                YellowConcrete: "#f1af15",
-                LimeConcrete: "#5ea818",
-                PinkConcrete: "#d5658e",
-                GrayConcrete: "#36393d",
-                LightGrayConcrete: "#7d7d73",
-                CyanConcrete: "#157788",
-                PurpleConcrete: "#64209c",
-                BlueConcrete: "#2c2e8f",
-                BrownConcrete: "#603b1f",
-                GreenConcrete: "#495b24",
-                RedConcrete: "#8e2121",
-                BlackConcrete: "#080a0f",
-        
-                WhiteTerracotta: "#d1b1a1",
-                OrangeTerracotta: "#9f5224",
-                MagentaTerracotta: "#95576c",
-                LightBlueTerracotta: "#706c8a",
-                YellowTerracotta: "#ba8524",
-                LimeTerracotta: "#677535",
-                PinkTerracotta: "#a04d4e",
-                GrayTerracotta: "#392a23",
-                LightGrayTerracotta: "#876b62",
-                CyanTerracotta: "#575c5c",
-                PurpleTerracotta: "#7a4958",
-                BlueTerracotta: "#4c3e5c",
-                BrownTerracotta: "#4d3323",
-                GreenTerracotta: "#4c522a",
-                RedTerracotta: "#8f3b2e",
-                BlackTerracotta: "#251610",
-                Terracotta: "#985f48",
-
-                WhiteWool: "#e9ecec",
-                OrangeWool: "#f07613",
-                MagentaWool: "#bd44b3",
-                LightBlueWool: "#3aafd9",
-                YellowWool: "#f8c527",
-                LimeWool: "#70b919",
-                PinkWool: "#ed8dac",
-                GrayWool: "#3e4447",
-                LightGrayWool: "#8e8e86",
-                CyanWool: "#158991",
-                PurpleWool: "#792aac",
-                BlueWool: "#35399d",
-                BrownWool: "#724728",
-                GreenWool: "#546d1b",
-                RedWool: "#a12722",
-                BlackWool: "#141519"
-            };
-
-            return blockColors[block] || "white";
+            return definition ? definition.color : "white";
         }
 
         function getBlockId(block) {
-            const blockIds = {
-                Empty: 0,
+            const definition = blockDefinitions.find(b => b.name === block);
         
-                WhiteConcrete: 1,
-                OrangeConcrete: 2,
-                MagentaConcrete: 3,
-                LightBlueConcrete: 4,
-                YellowConcrete: 5,
-                LimeConcrete: 6,
-                PinkConcrete: 7,
-                GrayConcrete: 8,
-                LightGrayConcrete: 9,
-                CyanConcrete: 10,
-                PurpleConcrete: 11,
-                BlueConcrete: 12,
-                BrownConcrete: 13,
-                GreenConcrete: 14,
-                RedConcrete: 15,
-                BlackConcrete: 16,
-        
-                WhiteTerracotta: 17,
-                OrangeTerracotta: 18,
-                MagentaTerracotta: 19,
-                LightBlueTerracotta: 20,
-                YellowTerracotta: 21,
-                LimeTerracotta: 22,
-                PinkTerracotta: 23,
-                GrayTerracotta: 24,
-                LightGrayTerracotta: 25,
-                CyanTerracotta: 26,
-                PurpleTerracotta: 27,
-                BlueTerracotta: 28,
-                BrownTerracotta: 29,
-                GreenTerracotta: 30,
-                RedTerracotta: 31,
-                BlackTerracotta: 32,
-                Terracotta: 33,
-
-                WhiteWool: 34,
-                OrangeWool: 35,
-                MagentaWool: 36,
-                LightBlueWool: 37,
-                YellowWool: 38,
-                LimeWool: 39,
-                PinkWool: 40,
-                GrayWool: 41,
-                LightGrayWool: 42,
-                CyanWool: 43,
-                PurpleWool: 44,
-                BlueWool: 45,
-                BrownWool: 46,
-                GreenWool: 47,
-                RedWool: 48,
-                BlackWool: 49
-            };
-        
-            return blockIds[block];
+            return definition ? definition.id : undefined;
         }
 
         function getBlockName(id) {
-            const blockNames = {
-                0: "Empty",
+            const definition = blockDefinitions.find(b => b.id === id);
         
-                1: "WhiteConcrete",
-                2: "OrangeConcrete",
-                3: "MagentaConcrete",
-                4: "LightBlueConcrete",
-                5: "YellowConcrete",
-                6: "LimeConcrete",
-                7: "PinkConcrete",
-                8: "GrayConcrete",
-                9: "LightGrayConcrete",
-                10: "CyanConcrete",
-                11: "PurpleConcrete",
-                12: "BlueConcrete",
-                13: "BrownConcrete",
-                14: "GreenConcrete",
-                15: "RedConcrete",
-                16: "BlackConcrete",
-        
-                17: "WhiteTerracotta",
-                18: "OrangeTerracotta",
-                19: "MagentaTerracotta",
-                20: "LightBlueTerracotta",
-                21: "YellowTerracotta",
-                22: "LimeTerracotta",
-                23: "PinkTerracotta",
-                24: "GrayTerracotta",
-                25: "LightGrayTerracotta",
-                26: "CyanTerracotta",
-                27: "PurpleTerracotta",
-                28: "BlueTerracotta",
-                29: "BrownTerracotta",
-                30: "GreenTerracotta",
-                31: "RedTerracotta",
-                32: "BlackTerracotta",
-                33: "Terracotta",
-        
-                34: "WhiteWool",
-                35: "OrangeWool",
-                36: "MagentaWool",
-                37: "LightBlueWool",
-                38: "YellowWool",
-                39: "LimeWool",
-                40: "PinkWool",
-                41: "GrayWool",
-                42: "LightGrayWool",
-                43: "CyanWool",
-                44: "PurpleWool",
-                45: "BlueWool",
-                46: "BrownWool",
-                47: "GreenWool",
-                48: "RedWool",
-                49: "BlackWool"
-            };
-        
-            return blockNames[id] || "Empty";
+            return definition ? definition.name : "Empty";
         }
     
         blockButtons.forEach(function (button) {
